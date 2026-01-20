@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>25 January</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Georgia", serif;
+      background: linear-gradient(180deg, #0f0f14, #1c1c24);
+      color: #eee;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 1.5s ease;
+    }
+
+    .center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px;
+    }
+
+    h1, h2, p {
+      max-width: 700px;
+      line-height: 1.6;
+    }
+
+    .fade {
+      opacity: 0;
+      animation: fadeIn 2s forwards;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    input {
+      padding: 12px;
+      border-radius: 6px;
+      border: none;
+      width: 220px;
+      font-size: 16px;
+      margin-top: 15px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 24px;
+      border: none;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #000;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    video {
+      width: 90%;
+      max-width: 600px;
+      border-radius: 12px;
+      margin-top: 20px;
+      box-shadow: 0 0 25px rgba(255,255,255,0.2);
+    }
+  </style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- OPENING -->
+<div id="start" class="center fade">
+  <h2>Some birthdays are not about candles…</h2>
+  <p>they are about the people who stayed.</p>
+  <button onclick="goNext()">Continue</button>
+</div>
+
+<!-- PASSWORD -->
+<div id="lock" class="center hidden">
+  <h2 id="nameText"></h2>
+  <p>Not every door opens for everyone.</p>
+  <input type="password" id="password" placeholder="Enter password" />
+  <button onclick="unlock()">Enter</button>
+  <p id="error" style="color:#ff8080;"></p>
+</div>
+
+<!-- MESSAGE -->
+<div id="content" class="center hidden">
+  <p id="customMessage"></p>
+
+  <p style="margin-top:30px;">
+    I couldn’t say this properly in words…<br>
+    so I left a piece of my voice here.
+  </p>
+
+  <video controls>
+    <source src="video.mp4" type="video/mp4">
+  </video>
+
+  <p style="margin-top:40px;">
+    Some gratitude stays with you longer than the day itself.
+  </p>
+</div>
+
+<script>
+  const people = {
+    "Astha": {
+      password: "A25",
+      message: "WRITE YOUR HANDWRITTEN MESSAGE TEXT FOR ASTHA HERE"
+    },
+    "CuteGujjar": {
+      password: "CG25",
+      message: "WRITE YOUR HANDWRITTEN MESSAGE TEXT FOR CUTE GUJJAR HERE"
+    }
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const name = params.get("name");
+
+  document.getElementById("nameText").innerText =
+    name ? "This is for you, " + name + "." : "This is for you.";
+
+  function goNext() {
+    document.getElementById("start").classList.add("hidden");
+    document.getElementById("lock").classList.remove("hidden");
+    document.getElementById("bgMusic").play();
+  }
+
+  function unlock() {
+    const pass = document.getElementById("password").value;
+
+    if (people[name] && pass === people[name].password) {
+      document.body.style.background =
+        "linear-gradient(180deg, #f5e6c8, #ffffff)";
+      document.body.style.color = "#000";
+
+      document.getElementById("lock").classList.add("hidden");
+      document.getElementById("content").classList.remove("hidden");
+
+      document.getElementById("customMessage").innerText =
+        people[name].message;
+    } else {
+      document.getElementById("error").innerText =
+        "This door isn’t meant to open that way.";
+    }
+  }
+</script>
+
+</body>
+</html>
